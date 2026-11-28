@@ -1,4 +1,4 @@
-"""Valhalla Batch Text v1.6.3: native ComfyUI list + dynamically reorderable text inputs.
+"""Valhalla Batch Text v1.6.4: native ComfyUI list + dynamically reorderable text inputs.
 Copyright (c) 2026 Werner de Jong. MIT License.
 """
 import json
@@ -30,7 +30,8 @@ LEGACY_DELIMITERS = {
 }
 CUSTOM_OPTION = "Custom"
 LEGACY_CUSTOM_OPTION = "Custom (eigen tekst)"
-DELIMITER_OPTIONS = list(DELIMITERS) + [CUSTOM_OPTION]
+PORT_NAME_OPTION = "Input port name"
+DELIMITER_OPTIONS = [PORT_NAME_OPTION] + list(DELIMITERS) + [CUSTOM_OPTION]
 _ESCAPE_RE = re.compile(r"\\(\\|n|r|t)")
 _ESCAPE_VALUES = {"\\": "\\", "n": "\n", "r": "\r", "t": "\t"}
 
@@ -75,7 +76,7 @@ class ValhallaBatchText:
     RETURN_NAMES = ("TEXT",)
     DESCRIPTION = (
         "Combine native TEXT_LIST and dynamic TEXT:n inputs in the selected top-to-bottom "
-        "order. Supports preset and custom delimiters, optional preview and logging. Click Info for help. "
+        "order. Supports input-port headers, preset and custom delimiters, preview and logging. Click Info for help. "
         "© 2026 Werner de Jong (MIT)."
     )
 
@@ -96,6 +97,8 @@ class ValhallaBatchText:
                                            "tooltip": "Leeg = map waarin de huidige workflow is opgeslagen"}),
                 "max_chars": ("INT", {"default": 200000, "min": 100, "max": 2000000, "step": 100}),
                 "workflow_hint": ("STRING", {"default": "", "tooltip": "Actief workflowpad (automatisch ingevuld)"}),
+                # Append after all existing schema widgets; old positional saves remain valid.
+                "input_labels": ("STRING", {"default": "{}", "tooltip": "Live input labels for port-name separators; maintained automatically"}),
             }),
             "hidden": {"unique_id": "UNIQUE_ID", "extra_pnginfo": "EXTRA_PNGINFO",
                        "prompt": "PROMPT"},
@@ -141,6 +144,23 @@ class ValhallaBatchText:
         ordered.extend(n for n in default_order if n not in ordered)
         return ordered
 
+    @classmethod
+    def _port_labels(cls, input_labels):
+        """Prompt-serialized mapping from stable socket IDs to their visible labels."""
+        raw = cls._scalar(input_labels, "{}")
+        try:
+            parsed = json.loads(raw) if isinstance(raw, str) else {}
+        except (TypeError, ValueError):
+            parsed = {}
+        if not isinstance(parsed, dict):
+            return {}
+        return {
+            name: " ".join(label.splitlines()).strip()
+            for name, label in parsed.items()
+            if (name == "TEXT_LIST" or _TEXT_INPUT_PATTERN.fullmatch(name))
+            and isinstance(label, str) and label.strip()
+        }
+
     @staticmethod
     def _scalar(value, default=None):
         if isinstance(value, (tuple, list)):
@@ -156,17 +176,29 @@ class ValhallaBatchText:
     def join_text(cls, delimiter="None (direct)", custom_delimiter="", TEXT_LIST=None,
                   input_order="", show_preview=False, write_log=False, log_folder="",
                   max_chars=200000, workflow_hint="", unique_id=None,
-                  extra_pnginfo=None, prompt=None, **kwargs):
+                  extra_pnginfo=None, prompt=None, input_labels="{}", **kwargs):
         mode = cls._unpack_widget(delimiter, "delimiter")
         custom = cls._unpack_widget(custom_delimiter, "custom_delimiter")
         sep = resolve_delimiter(mode, custom)
         available = {n: v for n, v in kwargs.items() if _TEXT_INPUT_PATTERN.fullmatch(n)}
         if TEXT_LIST is not None:
             available["TEXT_LIST"] = TEXT_LIST
-        parts = []
-        for name in cls._input_names_in_order(input_order, available):
-            parts.extend(cls._string_items(available[name], name))
-        combined = sep.join(parts)
+        order = cls._input_names_in_order(input_order, available)
+        if mode == PORT_NAME_OPTION:
+            labels = cls._port_labels(input_labels)
+            sections = []
+            for name in order:
+                items = list(cls._string_items(available[name], name))
+                if not items:
+                    continue
+                label = labels.get(name) or name
+                sections.append(f"---------------- {label} ----------------\n\n" + "\n\n".join(items))
+            combined = "\n\n".join(sections)
+        else:
+            parts = []
+            for name in order:
+                parts.extend(cls._string_items(available[name], name))
+            combined = sep.join(parts)
         preview = _bool(cls._scalar(show_preview, False))
         logging_enabled = _bool(cls._scalar(write_log, False))
         if not preview and not logging_enabled:

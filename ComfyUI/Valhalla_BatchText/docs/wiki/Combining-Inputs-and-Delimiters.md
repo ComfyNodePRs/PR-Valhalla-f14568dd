@@ -14,6 +14,7 @@ Use `Blank line (\n\n)` when separating larger prompt sections. **This delimiter
 
 | Setting | Separator |
 | --- | --- |
+| `Input port name` | Heading for each connected input using its visible port label |
 | `None (direct)` | Empty string |
 | `Space ( )` | One space |
 | `Comma (, )` / `Comma (,)` | Comma with / without trailing space |
@@ -26,6 +27,16 @@ Use `Blank line (\n\n)` when separating larger prompt sections. **This delimiter
 | `Custom` | Any literal text or supported escape sequence |
 
 **Custom:** entering `\n`, `\r`, `\t`, or `\\` produces line feed, carriage return, tab, or backslash. Other literal characters (including emoji) are also supported.
+
+## Input port name separator (v1.6.4)
+
+Choose the first dropdown option to produce a section for each connected input, including the first. For a port labeled `test123` the header is:
+
+```text
+---------------- test123 ----------------
+```
+
+Two line feeds follow each header and separate sections. The current automatic or manually renamed port label is used; `TEXT_LIST` receives one header, with blank lines between its items. Unconnected sockets and empty lists are skipped; connected empty strings are retained.
 
 ## Order matters
 

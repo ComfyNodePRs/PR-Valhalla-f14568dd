@@ -1,4 +1,4 @@
-# Preview and Logging — v1.6.3
+# Preview and Logging — v1.6.4
 
 Batch Text has two **independent** optional features: a read-only text preview and complete daily logs. Both are off by default.
 

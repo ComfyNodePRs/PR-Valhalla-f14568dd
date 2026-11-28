@@ -1,4 +1,4 @@
-name: Publish Batch Text v1.6.3 release
+name: Publish Batch Text v1.6.4 release
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: valhalla-batch-text-v1.6.3-release
+  group: valhalla-batch-text-v1.6.4-release
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Check out approved stable v1.6.3 code
+      - name: Check out approved stable v1.6.4 code
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
@@ -39,13 +39,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object ComfyUI/Valhalla_BatchText/__init__.py)" = "189981f4670687863bad4b01c547e3a917e4aa78"
-          test "$(git hash-object ComfyUI/Valhalla_BatchText/batch_text.py)" = "c2b715e3db89ba9cbef78ce4341944d32c492a82"
-          test "$(git hash-object ComfyUI/Valhalla_BatchText/web/js/batch_text.js)" = "86a8836a469edea54085b3f494b421083d280ad3"
+          test "$(git hash-object ComfyUI/Valhalla_BatchText/__init__.py)" = "8e5ddfdca10ada5958792b32efc1679cbd5f320a"
+          test "$(git hash-object ComfyUI/Valhalla_BatchText/batch_text.py)" = "8bb4c38a24efe32a4188224e71b5200a609c0316"
+          test "$(git hash-object ComfyUI/Valhalla_BatchText/web/js/batch_text.js)" = "485e56fb21a0879d73b78d656539af37144116dc"
           test "$(git hash-object ComfyUI/Valhalla_BatchText/web/js/batch_text_inspector.js)" = "ada8850ced94d40d6f2679e58e690a9c7dbd273b"
-          test "$(git hash-object ComfyUI/Valhalla_BatchText/pyproject.toml)" = "740fde2f4f4592845bd8dd445fe9a7103cff17d0"
-          test "$(git hash-object ComfyUI/Valhalla_BatchText/RELEASE_NOTES_v1.6.3.md)" = "d88e0c318429ebe39b1be1aff79164df2c887007"
-          grep -Fxq 'version = "1.6.3"' ComfyUI/Valhalla_BatchText/pyproject.toml
+          test "$(git hash-object ComfyUI/Valhalla_BatchText/pyproject.toml)" = "d3a59ddf6cc515caac40db69a3e1818bc447ecd1"
+          test "$(git hash-object ComfyUI/Valhalla_BatchText/RELEASE_NOTES_v1.6.4.md)" = "0aa6d4da2cd3c95e121c62ded06f7948d52ff11f"
+          grep -Fxq 'version = "1.6.4"' ComfyUI/Valhalla_BatchText/pyproject.toml
           grep -Fq 'function sourceOutputLabel(node, slot)' ComfyUI/Valhalla_BatchText/web/js/batch_text.js
           grep -Fq 'function saveLogFolder(node, data)' ComfyUI/Valhalla_BatchText/web/js/batch_text_inspector.js
 
@@ -72,11 +72,11 @@ jobs:
           from zipfile import ZipFile, ZIP_DEFLATED
 
           source = Path("ComfyUI/Valhalla_BatchText")
-          archive = Path("Valhalla_BatchText_v1.6.3.zip")
+          archive = Path("Valhalla_BatchText_v1.6.4.zip")
           essential = {
               "__init__.py", "batch_text.py", "web/js/batch_text.js",
               "web/js/batch_text_inspector.js", "README.md", "LICENSE",
-              "pyproject.toml", "RELEASE_NOTES_v1.6.3.md"
+              "pyproject.toml", "RELEASE_NOTES_v1.6.4.md"
           }
           assert all((source / p).is_file() for p in essential), "Required files missing"
           with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=9) as output:
@@ -100,18 +100,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view 'v1.6.3' --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
-            echo 'Release v1.6.3 already exists; leaving it unchanged.'
+          if gh release view 'v1.6.4' --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo 'Release v1.6.4 already exists; leaving it unchanged.'
             exit 0
           fi
-          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/v1.6.3" >/dev/null 2>&1; then
-            echo '::error::Tag v1.6.3 exists without a release; verify its target before publishing.'
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/v1.6.4" >/dev/null 2>&1; then
+            echo '::error::Tag v1.6.4 exists without a release; verify its target before publishing.'
             exit 1
           fi
-          gh release create 'v1.6.3' \
-            './Valhalla_BatchText_v1.6.3.zip#Valhalla Batch Text v1.6.3 - ComfyUI custom node' \
+          gh release create 'v1.6.4' \
+            './Valhalla_BatchText_v1.6.4.zip#Valhalla Batch Text v1.6.4 - ComfyUI custom node' \
             --repo "${GITHUB_REPOSITORY}" \
             --target "${GITHUB_SHA}" \
-            --title 'Valhalla Batch Text v1.6.3 — Daily Logging and Persistent Port Labels' \
-            --notes-file 'ComfyUI/Valhalla_BatchText/RELEASE_NOTES_v1.6.3.md' \
+            --title 'Valhalla Batch Text v1.6.4 — Input Port Name Separator' \
+            --notes-file 'ComfyUI/Valhalla_BatchText/RELEASE_NOTES_v1.6.4.md' \
             --latest

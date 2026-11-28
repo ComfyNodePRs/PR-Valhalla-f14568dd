@@ -1,9 +1,9 @@
-# Installation and Troubleshooting — v1.6.3
+# Installation and Troubleshooting — v1.6.4
 
 ## Install on ComfyUI
 
 1. Stop the ComfyUI server.
-2. Download [Valhalla Batch Text v1.6.3 (ZIP)](https://github.com/darkvalley/Valhalla/releases/download/v1.6.3/Valhalla_BatchText_v1.6.3.zip).
+2. Download [Valhalla Batch Text v1.6.4 (ZIP)](https://github.com/darkvalley/Valhalla/releases/download/v1.6.4/Valhalla_BatchText_v1.6.4.zip).
 3. Back up any previous `custom_nodes/Valhalla_BatchText` folder.
 4. Extract the ZIP into `custom_nodes`, so the file `custom_nodes/Valhalla_BatchText/__init__.py` exists.
 5. Restart ComfyUI and hard-refresh the browser with `Ctrl+F5` or `Ctrl+Shift+R`.
@@ -13,7 +13,7 @@ The install folder must include `batch_text.py`, `__init__.py`, `web/js/batch_te
 
 ## Common issues
 
-**Port labels show TEXT:0 rather than scene_text.** Ensure the input is connected to a source output with a name. Verify v1.6.3 is installed and there is no second older copy. The actual input name is intentionally `TEXT:n`.
+**Port labels show TEXT:0 rather than scene_text.** Ensure the input is connected to a source output with a name. Verify v1.6.4 is installed and there is no second older copy. The actual input name is intentionally `TEXT:n`.
 
 **My manual slot name disappeared.** Use **Rename Slot**, save the workflow and reload. v1.6.3 stores these names separately in workflow properties.
 
@@ -27,6 +27,8 @@ The install folder must include `batch_text.py`, `__init__.py`, `web/js/batch_te
 
 **TEXT_LIST surprises.** A multiline STRING is one value, while a native list supplies separate values to the joiner.
 
-**Preview blank or improperly sized.** Turn on `show_preview`, run the workflow, and make sure both frontend JavaScript and backend Python belong to v1.6.3.
+**Preview blank or improperly sized.** Turn on `show_preview`, run the workflow, and make sure both frontend JavaScript and backend Python belong to v1.6.4.
 
 [Batch Text](Batch-Text) · [Preview and Logging](Preview-and-Logging) · [Input Labels](Automatic-and-Manual-Input-Labels).
+
+**Input port name shows a technical ID.** Confirm the port has a visible label, restart ComfyUI and refresh the frontend after upgrading. In raw API prompts supply the optional `input_labels` JSON string; otherwise internal socket IDs are used.

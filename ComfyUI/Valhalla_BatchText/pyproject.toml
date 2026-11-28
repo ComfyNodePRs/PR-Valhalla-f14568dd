@@ -1,6 +1,6 @@
 [project]
 name = "valhalla-batch-text"
-version = "1.6.3"
+version = "1.6.4"
 description = "Combine ordered STRING inputs and native lists with optional inline text preview and daily per-workflow logging and persistent input labels."
 readme = "README.md"
 license = { file = "LICENSE" }

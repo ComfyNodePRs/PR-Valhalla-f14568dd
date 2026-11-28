@@ -10,6 +10,7 @@ from batch_text import (
     decode_custom_delimiter,
     DELIMITERS,
     CUSTOM_OPTION,
+    PORT_NAME_OPTION,
 )
 
 
@@ -66,8 +67,9 @@ class BatchTextTests(unittest.TestCase):
 
     def test_schema_combo_and_custom(self):
         required = ValhallaBatchText.INPUT_TYPES()["required"]
-        self.assertEqual(required["delimiter"][0][0], "None (direct)")
+        self.assertEqual(required["delimiter"][0][0], PORT_NAME_OPTION)
         self.assertIn(CUSTOM_OPTION, required["delimiter"][0])
+        self.assertEqual(required["delimiter"][1]["default"], "None (direct)")
         self.assertEqual(required["custom_delimiter"][0], "STRING")
         self.assertTrue(required["custom_delimiter"][1]["multiline"])
 
@@ -100,11 +102,11 @@ class BatchTextTests(unittest.TestCase):
     def test_schema_ui_english(self):
         schema = ValhallaBatchText.INPUT_TYPES()
         labels = schema["required"]["delimiter"][0]
-        self.assertEqual(labels[0], "None (direct)")
+        self.assertEqual(labels[0], PORT_NAME_OPTION)
         self.assertIn("Blank line (\\n\\n)", labels)
         self.assertIn("Custom", labels)
         self.assertNotIn("Geen (direct)", labels)
-        self.assertEqual(len(labels), 16)
+        self.assertEqual(len(labels), 17)
 
     def test_custom_literal(self):
         self.assertEqual(ValhallaBatchText.join_text(CUSTOM_OPTION, " ✨ ", **{"TEXT:0": "a", "TEXT:1": "b"}), ("a ✨ b",))

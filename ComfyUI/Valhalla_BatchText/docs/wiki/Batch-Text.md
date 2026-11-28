@@ -1,4 +1,4 @@
-# Batch Text — Overview (v1.6.3)
+# Batch Text — Overview (v1.6.4)
 
 Valhalla Batch Text is an expandable ComfyUI text joiner with a native list input, reorderable individual text inputs and an optional integrated inspector.
 
@@ -10,11 +10,11 @@ Valhalla Batch Text is an expandable ComfyUI text joiner with a native list inpu
 | `TEXT:0`, `TEXT:1`, ... | Individual STRING inputs; a new free socket is created automatically |
 | `TEXT` | The complete joined string, suitable for prompts or other text nodes |
 
-**New:** Connected inputs display the source output's visible name, such as `scene_text`. This is only a display label; the internal port ID is still `TEXT:0`. Manual names made with **Rename Slot** take precedence and persist. See [Automatic and Manual Input Labels](Automatic-and-Manual-Input-Labels).
+Connected inputs display the source output's visible name, such as `scene_text`. This is only a display label; the internal port ID is still `TEXT:0`. Manual names made with **Rename Slot** take precedence and persist. See [Automatic and Manual Input Labels](Automatic-and-Manual-Input-Labels).
 
 ## Combining and ordering
 
-Choose a delimiter (none, space, comma, semicolon, colon, pipe, tab, line break, blank line, or custom). The delimiter separates individual items, including elements of `TEXT_LIST`. The up/down buttons change processing order and move the original connected cables with their ports. The selected order survives saving and reloading the workflow.
+Choose **Input port name** to use the visible port labels as section headings, or select any of the existing delimiters (none, space, comma, semicolon, colon, pipe, tab, line break, blank line, custom). Ordinary delimiters separate individual items; Input port name instead groups by socket. See [Combining Inputs and Delimiters](Combining-Inputs-and-Delimiters). The up/down buttons change processing order and move the original connected cables with their ports. The selected order survives saving and reloading the workflow.
 
 ## Optional inspection
 

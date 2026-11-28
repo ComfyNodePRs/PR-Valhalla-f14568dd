@@ -14,6 +14,8 @@ wardrobe.png
 
 You may also connect individual strings to `TEXT:n` sockets. **In v1.5.4, place TEXT_LIST anywhere in the input order using the arrows.** The list items are joined at that position, rather than always before the other connected text inputs.
 
+In v1.6.4, **Input port name** gives TEXT_LIST a single named header and separates its list items with blank lines. All existing delimiter modes keep joining individual items as before.
+
 To check whether an upstream node really emits a native list, consult its definition or verify its output. `TEXT_LIST` expects native ComfyUI `STRING` values, not arbitrary custom objects. The node does not remove duplicates.
 
 [See input ordering examples](https://github.com/darkvalley/Valhalla/wiki/Reordering-Inputs).

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.4 — Input port name separator (29 November 2026)
+
+- Add the named section mode first in the dropdown.
+- Serialize live automatic/manual input labels with the prompt; use stable socket IDs as fallback.
+- Preserve existing delimiters, list semantics in other modes, socket order, preview and logging.
+
 ## v1.5.4 — saved port order survives restart (28 October 2026)
 
 - Fix [issue #1](https://github.com/darkvalley/Valhalla/issues/1): reordered input ports no longer revert to default after saving, reopening or restarting ComfyUI.

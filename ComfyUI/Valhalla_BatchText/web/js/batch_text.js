@@ -1,5 +1,5 @@
 /**
- * Valhalla Batch Text v1.6.3 — daily workflow logging + order persistence.
+ * Valhalla Batch Text v1.6.4 — port-name separators + order persistence.
  * Existing node class, sockets, delimiter settings and original connections stay compatible.
  * © 2026 Werner de Jong — MIT License.
  */
@@ -12,6 +12,8 @@ const INPUT_TYPE = "STRING";
 const LIST_INPUT_NAME = "TEXT_LIST";
 const LIST_ICON = "☷";
 const ORDER_WIDGET_NAME = "input_order";
+const LABELS_WIDGET_NAME = "input_labels";
+const PORT_NAME_OPTION = "Input port name";
 const HELP_WIDGET_NAME = "ⓘ  Info";
 const ORDER_PROPERTY = "valhalla_batch_text_socket_order";
 // Display labels are separate from the stable TEXT:n socket IDs.
@@ -36,7 +38,7 @@ const LEGACY_TO_ENGLISH = Object.freeze({
   "Dubbele punt (: )": "Colon (: )", "Dubbele punt (:)": "Colon (:)",
   "Lege regel (\\n\\n)": "Blank line (\\n\\n)", "Custom (eigen tekst)": "Custom"
 });
-const ALL_PRESETS = new Set([...Object.keys(PRESET_TO_VALUE), CUSTOM_OPTION]);
+const ALL_PRESETS = new Set([PORT_NAME_OPTION, ...Object.keys(PRESET_TO_VALUE), CUSTOM_OPTION]);
 
 function numberedInput(name) { return typeof name === "string" && INPUT_RE.test(name); }
 function connected(input) { return input?.link != null; }
@@ -196,6 +198,47 @@ function ensureOrderWidget(node) {
   return widget;
 }
 function syncOrderWidget(node) { ensureOrderWidget(node)?.serializeValue(); }
+// Send the current displayed names to Python using a hidden, serializable
+// widget. Recompute at prompt serialization, not just on connection changes:
+// Rename Slot and source-output renames can happen immediately before Queue.
+function ensureInputLabelsWidget(node) {
+  let widget = (node.widgets ?? []).find(w => w.name === LABELS_WIDGET_NAME);
+  if (!widget) widget = node.addWidget?.("text", LABELS_WIDGET_NAME, "{}", null, {serialize:true});
+  if (!widget) return null;
+  widget.options ??= {};
+  widget.options.serialize = true;
+  widget.serialize = true;
+  widget.hidden = true;
+  widget.options.hidden = true;
+  widget.computeSize = () => [0, -4];
+  widget.serializeValue = () => {
+    updateInputDisplayLabels(node);
+    const labels = Object.create(null);
+    if (delimiterWidgets(node).mode?.value === PORT_NAME_OPTION) {
+      for (const input of node.inputs ?? []) {
+        if (!connected(input)) continue;
+        if (numberedInput(input.name))
+          labels[input.name] = input.label || input.name;
+        else if (input.name === LIST_INPUT_NAME)
+          labels[input.name] = LIST_INPUT_NAME;
+      }
+    }
+    widget.value = JSON.stringify(labels);
+    return widget.value;
+  };
+  return widget;
+}
+function syncInputLabelsWidget(node, data) {
+  const widget = ensureInputLabelsWidget(node);
+  if (!widget) return;
+  const value = widget.serializeValue();
+  if (!data || typeof data !== "object") return;
+  const idx = serializableWidgetIndex(node, LABELS_WIDGET_NAME);
+  if (idx >= 0 && Array.isArray(data.widgets_values)) data.widgets_values[idx] = value;
+  if (data.widgets_values_named && typeof data.widgets_values_named === "object") {
+    data.widgets_values_named[LABELS_WIDGET_NAME] = value;
+  }
+}
 function serializableWidgetIndex(node, name) {
   return (node.widgets ?? []).filter(w => w.serialize !== false).findIndex(w => w.name === name);
 }
@@ -420,6 +463,7 @@ function updateInputs(node) {
     }
     node.__valhallaRestoringInputLabels = false;
     updateInputDisplayLabels(node);
+    syncInputLabelsWidget(node);
     resizeNode(node);
   } finally {
     node.__valhallaBatchTextUpdating = false;
@@ -489,6 +533,7 @@ function installOrderControls(node) {
   if (node.__valhallaBatchTextOrderInstalled) return;
   node.__valhallaBatchTextOrderInstalled=true;
   ensureOrderWidget(node);
+  ensureInputLabelsWidget(node);
   const oldSerialize=node.onSerialize;
   node.onSerialize=function(...args){
     updateInputDisplayLabels(this);
@@ -496,6 +541,7 @@ function installOrderControls(node) {
     const result=oldSerialize?.apply(this,args);
     saveSocketOrder(this,args[0]);
     saveManualInputLabels(this,args[0]);
+    syncInputLabelsWidget(this,args[0]);
     return result;
   };
   const oldDraw=node.onDrawForeground;
@@ -552,6 +598,7 @@ function migrateLegacyDelimiter(node,data) {
   const values=data.widgets_values;
   if(!Array.isArray(values)||values.length!==1||typeof values[0]!=='string')return;
   const raw=values[0];
+  if(raw===PORT_NAME_OPTION){mode.value=raw;return;}
   if(Object.hasOwn(LEGACY_TO_ENGLISH,raw)){mode.value=LEGACY_TO_ENGLISH[raw];return;}
   const preset=Object.entries(PRESET_TO_VALUE).find(([,v])=>v===raw)?.[0];
   if(preset!==undefined){mode.value=preset;custom.value='';}
@@ -592,7 +639,7 @@ function showInfoDialog() {
   const dialog=document.createElement('dialog');dialog.className='valhalla-batch-info';
   dialog.setAttribute('aria-label','Batch Text - help and license');
   dialog.innerHTML=`<div class="vb-content"><h2>ⓘ Batch Text</h2>
-  <p>Valhalla's Calling · v1.6.3</p>
+  <p>Valhalla's Calling · v1.6.4</p>
   <p>Combine a native ComfyUI <code>TEXT_LIST</code> and any number of individual
   <code>TEXT:n</code> inputs into a single STRING output.</p>
   <h3>How to use</h3><ol>
@@ -601,7 +648,12 @@ function showInfoDialog() {
   The connected cable moves together with its port.</li>
   <li>Choose a delimiter, or choose Custom for your own separator.</li>
   <li>Save the workflow normally. The socket order is restored after reload/restart.</li></ol>
-  <h3>Delimiters</h3><p>Space, comma, semicolon, colon, pipe, tab,
+  <h3>Delimiters</h3><p><strong>Input port name</strong> adds a heading for each
+  connected socket, using its automatic or manually renamed display label:
+  <code>---------------- test123 ----------------</code>. Sections are separated
+  by blank lines; the first section also has a heading. A native list has one
+  <code>TEXT_LIST</code> heading, with blank lines between its items.</p>
+  <p>Other presets: Space, comma, semicolon, colon, pipe, tab,
   LF (\\n), CR (\\r), CRLF (\\r\\n), blank line, or Custom.</p>
   <p>Custom accepts real line breaks or escapes <code>\\n</code>, <code>\\r</code>,
   <code>\\t</code>, and <code>\\\\</code>. A multiline STRING is one item,

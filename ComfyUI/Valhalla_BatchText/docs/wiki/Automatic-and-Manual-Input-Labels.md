@@ -1,4 +1,4 @@
-# Automatic and Manual Input Labels — v1.6.3
+# Automatic and Manual Input Labels — v1.6.4
 
 ## Automatic names from connected outputs
 
@@ -17,6 +17,10 @@ The chosen name persists after new cable connections, moving a socket up/down, r
 
 To **return to automatic naming**, rename the slot back to its original technical name, such as `TEXT:0`. On the next refresh or connection update, Batch Text displays the connected source output's name again.
 
+## Use input labels as separators (v1.6.4)
+
+The first dropdown option, **Input port name**, uses the current visible label as a named section heading in the combined text. A manual label takes precedence over the source output name, and the name follows its socket when reordered. The stable technical IDs remain unchanged.
+
 ## What stays unchanged?
 
 - Internal IDs: `TEXT:0`, `TEXT:1`, ... (these are never renamed automatically).
@@ -24,6 +28,6 @@ To **return to automatic naming**, rename the slot back to its original technica
 - Cable source IDs, physical input ordering and serialized workflow joins are preserved.
 - Prior saved manual labels are migrated where the original label data is available.
 
-If manual labels appear to reset, verify that you installed **v1.6.3**, have only one copy of the node, restarted ComfyUI and saved the workflow after renaming.
+If manual labels appear to reset, verify that you installed **v1.6.4 or later**, have only one copy of the node, restarted ComfyUI and saved the workflow after renaming.
 
 [Batch Text overview](Batch-Text) · [Reordering Inputs](Reordering-Inputs) · [Installation](Installation-and-Troubleshooting).

@@ -1,4 +1,4 @@
-# Reordering Inputs — v1.6.3
+# Reordering Inputs — v1.6.4
 
 The **up/down arrows** beside input sockets set the actual order in which Batch Text joins the values. They move the linked cable with the socket; they do not merely rearrange the labels on screen.
 

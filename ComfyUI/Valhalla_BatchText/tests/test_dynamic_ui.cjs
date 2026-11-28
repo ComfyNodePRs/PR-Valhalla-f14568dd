@@ -79,7 +79,8 @@ assert.equal(node.inputs[0].type, 'STRING');
 assert.equal(node.inputs[0].shape, 1, 'list socket uses square connector');
 assert.ok(node.inputs[0].label.includes('☷'), 'list marker must be visible');
 assert.equal(node.widgets[1].hidden,true,'Custom field hidden for preset');
-assert.equal(node.widgets.length,4);
+assert.equal(node.widgets.length,5);
+assert.ok(node.widgets.some(w => w.name === "input_labels" && w.hidden && w.serialize));
 assert.ok(node.widgets.some(w => w.name === 'input_order' && w.hidden));
 node.widgets[0].value='Custom'; node.widgets[0].callback(node.widgets[0].value);
 assert.equal(node.widgets[1].hidden,false,'Custom field visible when selected');
@@ -333,3 +334,49 @@ modern.onConfigure({widgets_values:['None (direct)','','["TEXT:1","TEXT_LIST","T
 assertModernLinks();
 assertNoWidgetOverlap(modern);
 console.log('OK: modern linkStore occupancy, read-only input.link, moving all cables with sockets, and saved join order');
+
+// Named separators must use the actual live labels at API prompt serialization,
+// even if a manual rename or source rename occurs immediately before queueing.
+const named = modernMockNode();
+const outputs = new Map([[901, {outputs:[{name:'test123'}]}],
+                         [902, {outputs:[{name:'description',label:'Visible title'}]}],
+                         [903, {outputs:[{name:'list'}]}]]);
+named.graph.getNodeById = id => outputs.get(id);
+extension.nodeCreated(named);flush();
+named.attach(0,701,903);
+named.attach(1,702,901);
+named.attach(2,703,902);
+named.widgets[0].value='Input port name'; named.widgets[0].callback();
+const labels = named.widgets.find(w=>w.name==='input_labels');
+const map = () => JSON.parse(labels.serializeValue());
+assert.equal(labels.hidden,true);
+assert.equal(labels.options.serialize,true);
+assert.equal(named.widgets[1].hidden,true);
+assert.deepEqual(map(),{TEXT_LIST:'TEXT_LIST','TEXT:0':'test123','TEXT:1':'Visible title'});
+named.inputs.find(i=>i.name==='TEXT:0').label='Manually renamed';
+outputs.get(902).outputs[0].label='Updated source';
+assert.deepEqual(map(),{TEXT_LIST:'TEXT_LIST','TEXT:0':'Manually renamed','TEXT:1':'Updated source'});
+// Reordering must not swap labels across stable socket IDs.
+assert.equal(named.onMouseDown({button:0},[named.size[0]-119,92]),true);
+assert.deepEqual(map(),{TEXT_LIST:'TEXT_LIST','TEXT:0':'Manually renamed','TEXT:1':'Updated source'});
+// Capture named and positional workflow values for later save/reload.
+const snapshot={properties:{},inputs:named.inputs.map(i=>({name:i.name,label:i.label,link:i.link})),
+  widgets_values:named.widgets.filter(w=>w.serialize!==false).map(w=>w.value),
+  widgets_values_named:{}};
+labels.value='{}';
+named.onSerialize(snapshot);
+const idx=named.widgets.filter(w=>w.serialize!==false).indexOf(labels);
+assert.equal(snapshot.widgets_values[idx],labels.value);
+assert.equal(snapshot.widgets_values_named.input_labels,labels.value);
+assert.equal(snapshot.properties.valhalla_batch_text_manual_input_labels['TEXT:0'],'Manually renamed');
+named.widgets[0].value='Input port name';
+named.onConfigure(snapshot);named.onAfterGraphConfigured?.();flush();
+assert.equal(named.widgets[0].value,'Input port name','saved mode must not migrate to Custom');
+assert.equal(map()['TEXT:0'],'Manually renamed');
+named.inputs.find(i=>i.name==='TEXT:0').label='TEXT:0';
+assert.equal(map()['TEXT:0'],'test123','renaming back to technical name restores automatic label');
+named.widgets[0].value='Comma (,)';named.widgets[0].callback();
+assert.deepEqual(map(),{},'old modes remain independent of port labels');
+// API label map should not include disconnected spare sockets.
+assert.ok(!Object.hasOwn(JSON.parse(snapshot.widgets_values[idx]),'TEXT:2'));
+console.log('OK: current automatic/manual labels, native list, reorder and prompt serialization for named separators');

@@ -1,9 +1,17 @@
-# Valhalla Batch Text v1.6.3 — ComfyUI
+# Valhalla Batch Text v1.6.4 — ComfyUI
 
 **Conceived and created by Werner de Jong.** © 2026 Werner de Jong.  
 **Free to use — MIT License.** See [`LICENSE`](LICENSE) for the full terms.
 
 **[Download the official v1.6.0 release](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.0)** · [Download the installable ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.0/Valhalla_BatchText_v1.6.0.zip)
+
+## What's new in v1.6.4
+
+- **Input port name:** the first new dropdown option inserts a named heading for each connected port, using the visible automatic or manual port label. The original separator presets, default selection and saved input order are unchanged.
+- The first connected port also receives a heading; the following sections are separated by two line feeds. The native `TEXT_LIST` is one section with blank lines between its items.
+- Based on the v1.6.3 production revision and confirmed working in the maintainer's local ComfyUI environment.
+
+[Release notes](RELEASE_NOTES_v1.6.4.md)
 
 ## What's new in v1.6.3
 
@@ -13,7 +21,7 @@
 - **Automatic input labels:** `TEXT:n` inputs show the connected output's visible name, such as `scene_text`. The actual input name remains `TEXT:n` for compatibility.
 - **Manual names survive:** use **Rename Slot** for a custom name. It takes precedence and is restored after save/reload or input reorder. Reset the label to its `TEXT:n` name to return to automatic labeling.
 
-**[Download official v1.6.3 ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.3/Valhalla_BatchText_v1.6.3.zip)** · [Release notes](RELEASE_NOTES_v1.6.3.md) · [Wiki](https://github.com/darkvalley/Valhalla/wiki)
+**[Download official v1.6.4 ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.4/Valhalla_BatchText_v1.6.4.zip)** · [Release notes](RELEASE_NOTES_v1.6.4.md) · [Wiki](https://github.com/darkvalley/Valhalla/wiki)
 
 ## Previously in v1.6.0
 
@@ -31,7 +39,7 @@ The existing Batch Text node now includes an optional **integrated Text Inspecto
 
 ## Overview
 
-Batch Text joins an optional **native ComfyUI STRING list** and **any number of connected STRING inputs** into one `STRING` result. The join operation is performed in Python using `delimiter.join(parts)`.
+Batch Text joins an optional **native ComfyUI STRING list** and **any number of connected STRING inputs** into one `STRING` result. Ordinary delimiters join every item in Python. The Input port name mode instead groups strings by connected input socket and adds its label as a heading.
 
 This release fixes issue #1: the selected port order and its cables now persist after ComfyUI restart and workflow reload, while retaining the English interface and older-workflow compatibility. **The node class remains `ValhallaBatchText`**, so existing connections and workflows can be retained. The dropdown labels, tooltips, Info popup, installer messages, and documentation are in English. Older Dutch dropdown values are translated on workflow load where possible.
 
@@ -56,7 +64,7 @@ This release fixes issue #1: the selected port order and its cables now persist 
 - The final unconnected `TEXT:n` socket is reserved for a new connection. Its arrow buttons are disabled until it is connected; disabled arrows are also shown at the beginning/end of the movable range.
 - The chosen order is saved in the workflow as `valhalla_batch_text_socket_order` metadata and in the hidden `input_order` value. Both the visual order and its links are restored upon reload; API execution uses `input_order`. Do not edit either manually.
 - Workflows saved with older node versions have a compatible fallback: `TEXT_LIST` first, then numbered `TEXT:n` slots.
-- The `delimiter` remains applied **between every item** of the joined sequence.
+- Ordinary delimiters remain applied **between every item** of the joined sequence. Input port name mode groups items by socket.
 
 **Example:** `TEXT:0 = A`, `TEXT_LIST = [L1, L2]`, `TEXT:1 = B`, with delimiter `Pipe (|)`.
 
@@ -74,6 +82,7 @@ For more examples, see the [illustrated documentation](docs/README.md) or [reord
 
 | Selection | Actual separator |
 | --- | --- |
+| `Input port name` | Named section header: `---------------- test123 ----------------` |
 | `None (direct)` | Empty string (direct concatenation) |
 | `Space ( )` | Single space |
 | `Comma (, )` | Comma followed by a space |
@@ -90,6 +99,20 @@ For more examples, see the [illustrated documentation](docs/README.md) or [reord
 | `CRLF (\r\n)` | Windows-style line ending |
 | `Blank line (\n\n)` | Two line-feed characters |
 | `Custom` | Any text entered in `custom_delimiter` |
+
+**Input port name example:** connected inputs labeled `test123` and `description` containing “First text” and “Second text” produce:
+
+```text
+---------------- test123 ----------------
+
+First text
+
+---------------- description ----------------
+
+Second text
+```
+
+The header uses the current visible port label (manual Rename Slot takes precedence); if no label is available, the technical socket ID is used. The first header starts at the beginning of the string. Blank lines separate headers, content, and sections. Disconnected ports and empty lists are skipped; a connected empty string still has its own header. API-format calls may pass the optional `input_labels` JSON string mapping stable socket IDs to labels.
 
 **Custom** reveals the `custom_delimiter` field. You can type any literal text, emoji, punctuation, spaces, or actual line breaks. The following typed escapes are also supported: `\n` for LF, `\r` for CR, `\t` for tab, and `\\` for a literal backslash. To insert the two literal characters `\n`, type `\\n`. Unknown escapes such as `\q` are left unchanged. An empty Custom separator joins directly.
 
