@@ -1,17 +1,19 @@
-# Valhalla Batch Text v1.6.0 — Illustrated documentation
+# Valhalla Batch Text v1.6.3 — illustrated guide
 
-The complete English user guide and five editable SVG diagrams are in this folder.
+The English user guide and six editable SVG illustrations are in this folder.
 
-- [Shared Wiki Home](../../../docs/wiki/Home.md)
-- [Preview and Logging — NEW](wiki/Preview-and-Logging.md)
-- [Reordering Inputs](wiki/Reordering-Inputs.md)
+- [Wiki Home](wiki/Home.md)
+- [Batch Text overview](wiki/Batch-Text.md)
+- [Automatic and manual input labels](wiki/Automatic-and-Manual-Input-Labels.md)
+- [Preview and logging](wiki/Preview-and-Logging.md)
+- [Reordering inputs](wiki/Reordering-Inputs.md)
 - [Using TEXT_LIST](wiki/Using-TEXT-LIST.md)
-- [Combining Inputs and Delimiters](wiki/Combining-Inputs-and-Delimiters.md)
-- [Installation and Troubleshooting](wiki/Installation-and-Troubleshooting.md)
+- [Combining inputs and delimiters](wiki/Combining-Inputs-and-Delimiters.md)
+- [Installation and troubleshooting](wiki/Installation-and-Troubleshooting.md)
 - [Wiki publishing instructions](wiki/README-PUBLISH.md)
 
-**Source release:** [Valhalla Batch Text v1.6.0](https://github.com/darkvalley/Valhalla/tree/main/ComfyUI/Valhalla_BatchText) · [release notes](../RELEASE_NOTES_v1.6.0.md). Previous tagged release: v1.5.4.
+[Official v1.6.3 release](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.3) · [Release notes](../RELEASE_NOTES_v1.6.3.md) · [Live Wiki](https://github.com/darkvalley/Valhalla/wiki)
 
-**Wiki publication:** GitHub Wikis use a separate Git repository. The [GitHub Actions Wiki publishing workflow](https://github.com/darkvalley/Valhalla/actions/workflows/publish-batchtext-wiki.yml) synchronizes these pages, once the Wiki remote is available. The publisher now synchronizes both nodes and the shared navigation; see the [publication instructions](wiki/README-PUBLISH.md).
+**Wiki publication:** the [Batch Text Wiki workflow](https://github.com/darkvalley/Valhalla/actions/workflows/publish-batchtext-wiki.yml) synchronizes the Batch Text pages and navigation.
 
 © 2026 Werner de Jong · MIT License.

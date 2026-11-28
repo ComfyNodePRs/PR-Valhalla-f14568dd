@@ -1,8 +1,10 @@
-# About Valhalla
+# About Valhalla Batch Text
 
-Conceived and created by **Werner de Jong** (Valhalla's Calling).
+Conceived and created by **Werner de Jong** (Valhalla's Calling / Darkvalley).
 
-The custom nodes are free to use and released under the MIT License. See the [repository](https://github.com/darkvalley/Valhalla) for their licenses and independent release history. Third-party model weights and LoRAs remain subject to their own licenses.
+Valhalla Batch Text is free to use under the [MIT License](https://github.com/darkvalley/Valhalla/blob/main/ComfyUI/Valhalla_BatchText/LICENSE).
 
-- [Report a bug on GitHub](https://github.com/darkvalley/Valhalla/issues)
-- [Request a feature or a custom node on Ko-fi](https://ko-fi.com/darkvalley/commissions?commissionAlias=c667d6fbec#buyShopCommissionModal) (optional, separate from the free nodes)
+- [Darkvalley](https://www.darkvalley.nl/)
+- [Report a Batch Text issue](https://github.com/darkvalley/Valhalla/issues)
+- [Optional feature or custom-node requests on Ko-fi](https://ko-fi.com/darkvalley/commissions?commissionAlias=c667d6fbec#buyShopCommissionModal)
+- [Multi-Angle Camera](https://github.com/darkvalley/Valhalla-Multi-Angle-Camera) — separate production repository.

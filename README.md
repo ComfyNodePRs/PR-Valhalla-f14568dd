@@ -1,33 +1,8 @@
-# Valhalla — ComfyUI custom nodes and visual tools
+# Valhalla Batch Text — ComfyUI custom node
 
-This repository hosts open-source components developed for the **Valhalla** creative workflow.
+The official production repository for **Valhalla Batch Text**, created by Werner de Jong (Darkvalley / Valhalla’s Calling). Free to use under the MIT License.
 
-## Available custom nodes
-
-| Node | Stable release | Documentation |
-|---|---|---|
-| Valhalla Batch Text | [v1.6.3](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.3) | [Source & guide](ComfyUI/Valhalla_BatchText/README.md) · [Wiki](https://github.com/darkvalley/Valhalla/wiki/Batch-Text) |
-| Valhalla Multi-Angle Camera | [v1.7.7](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.7) | [Source & guide](ComfyUI/Valhalla_Multi_Angle_Camera/README.md) · [Wiki](https://github.com/darkvalley/Valhalla/wiki/Multi-Angle-Camera) |
-
-Both nodes are separately installable, free to use under the MIT License, and maintained by Werner de Jong. See the [shared Valhalla Wiki](https://github.com/darkvalley/Valhalla/wiki).
-
-## ComfyUI Multi-Angle Camera (v1.7.7)
-
-![Valhalla Multi-Angle Camera — Mara](docs/branding/multi-angle-camera-banner.jpg)
-
-[Valhalla visual identity](docs/branding/VALHALLA-STYLE-GUIDE.md) · [Darkvalley](https://www.darkvalley.nl/)
-
-An interactive reference-image camera editor with two linked viewports, 9 configurable LoRA prompt profiles, selectable batch angles, rectangular range selection, orbit lock, mirrored back preview, per-profile suggested sampling steps, and in-node help. The original image is passed through unchanged; the node outputs prompts rather than generating new images or loading model weights.
-
-This maintenance release repairs stale and duplicate output sockets in saved workflows (including after a restart), preserves supported output links, and makes both camera viewports follow node width and height. See [issue #2](https://github.com/darkvalley/Valhalla/issues/2).
-
-**[Official camera release](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.7)** · [Download camera ZIP](https://github.com/darkvalley/Valhalla/releases/download/multi-angle-camera-v1.7.7/Valhalla_Multi_Angle_Camera_v1.7.7.zip)
-
-[Installation and English guide](ComfyUI/Valhalla_Multi_Angle_Camera/README.md) · [Illustrated Wiki source](ComfyUI/Valhalla_Multi_Angle_Camera/docs/README.md) · [Release notes](ComfyUI/Valhalla_Multi_Angle_Camera/RELEASE_NOTES_v1.7.7.md)
-
-Extract the camera ZIP into `ComfyUI/custom_nodes`, then restart ComfyUI and refresh its frontend. Install the matching LoRA separately. The camera and Batch Text can coexist. Never install the whole multi-node repository as a single custom node.
-
-Optional feature or custom-node requests: [Ko-fi](https://ko-fi.com/darkvalley/commissions?commissionAlias=c667d6fbec#buyShopCommissionModal). The node remains free and MIT-licensed.
+[Official release v1.6.3](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.3) · [Wiki](https://github.com/darkvalley/Valhalla/wiki) · [Comfy Registry](https://registry.comfy.org/nodes/valhalla-batch-text) · [Report an issue](https://github.com/darkvalley/Valhalla/issues)
 
 ## ComfyUI Batch Text (v1.6.3)
 
@@ -67,7 +42,6 @@ To publish an approved stable version, create the GitHub Actions repository secr
 
 **Publishing is manual only.** Adding metadata or pushing code does not itself publish a Registry version. Registry versions cannot be overwritten; update `[project].version` and the release-notes filename in the workflow for later approved versions.
 
+## Other Valhalla tools
 
-### Multi-Angle Camera Registry package
-
-The camera has its own [`pyproject.toml`](ComfyUI/Valhalla_Multi_Angle_Camera/pyproject.toml) and package ID `valhalla-multi-angle-camera`. The [camera Registry publishing workflow](https://github.com/darkvalley/Valhalla/actions/workflows/publish-multi-angle-camera-registry.yml) is manual only and uses the same `COMFYUICUSTOMNODES` secret. Confirm the publisher ID and approved version before running it. The GitHub release does not publish to Comfy Registry.
+Multi-Angle Camera has moved to its [own production repository](https://github.com/darkvalley/Valhalla-Multi-Angle-Camera). Historical camera releases and closed issues remain available here for existing users; all new camera releases, documentation and issues belong in the separate repository.

@@ -8,3 +8,4 @@
 - [Using TEXT_LIST](Using-TEXT-LIST)
 - [Combining Inputs and Delimiters](Combining-Inputs-and-Delimiters)
 - [Installation and Troubleshooting](Installation-and-Troubleshooting)
+- [About Valhalla](About-Valhalla)

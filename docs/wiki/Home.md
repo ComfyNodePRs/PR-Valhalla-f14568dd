@@ -1,18 +1,31 @@
-# Valhalla — ComfyUI custom nodes
+# Valhalla Batch Text v1.6.3
 
-Welcome to the official Valhalla user guides. These independently installable nodes are created by **Werner de Jong** (Valhalla's Calling), free to use under MIT.
+**ComfyUI custom node · © 2026 Werner de Jong · MIT License**
 
-| Node | Stable version | Start here |
-|---|---|---|
-| Valhalla Batch Text | v1.6.3 | [Batch Text](Batch-Text) · [Installation and troubleshooting](Installation-and-Troubleshooting) |
-| Valhalla Multi-Angle Camera | v1.7.7 | [Multi-Angle Camera](Multi-Angle-Camera) · [Installation and quick start](Camera-Installation-and-Quick-Start) |
+Valhalla Batch Text combines connected text values and optional native ComfyUI STRING lists into one text output. It preserves the chosen input order, supports configurable delimiters, optional text preview and optional logging.
 
-## Downloads
+**Latest stable release:** [v1.6.3](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.3) · [Download installable ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.3/Valhalla_BatchText_v1.6.3.zip).
 
-- [Batch Text releases](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.3)
-- [Multi-Angle Camera releases](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.7)
-- [Source repository](https://github.com/darkvalley/Valhalla)
+## New in v1.6.3
 
-Install each custom-node folder separately under ComfyUI's `custom_nodes`. Do not clone the entire Valhalla repository into that directory.
+- **Daily workflow logs:** one `<workflow_name>_YYYYMMDD.txt` file per workflow, with a separated, dated entry for each run.
+- **Durable log folder:** the selected path survives workflow save/reload and frontend upgrades.
+- **Logging independent of preview:** you can enable `write_log` while `show_preview` is off.
+- **Automatic input names:** a connected `scene_text` output appears as `scene_text` on the Batch Text input, while its technical ID stays `TEXT:n`.
+- **Persistent manual labels:** **Rename Slot** names survive new connections, input reordering and reopening the workflow.
 
-Use the sidebar to find controls, examples and troubleshooting for either node. [About Valhalla](About-Valhalla) includes the license and optional feature-request link.
+![Input ordering illustration](https://raw.githubusercontent.com/darkvalley/Valhalla/main/ComfyUI/Valhalla_BatchText/docs/images/05-reordering-inputs.svg)
+
+## Wiki navigation
+
+- [Batch Text overview](Batch-Text)
+- [Automatic and Manual Input Labels](Automatic-and-Manual-Input-Labels)
+- [Preview and Logging](Preview-and-Logging)
+- [Reordering Inputs](Reordering-Inputs)
+- [Using TEXT_LIST](Using-TEXT-LIST)
+- [Combining Inputs and Delimiters](Combining-Inputs-and-Delimiters)
+- [Installation and Troubleshooting](Installation-and-Troubleshooting)
+
+**Source code:** [ComfyUI/Valhalla_BatchText](https://github.com/darkvalley/Valhalla/tree/main/ComfyUI/Valhalla_BatchText).
+
+For other tools, visit [Valhalla Multi-Angle Camera](https://github.com/darkvalley/Valhalla-Multi-Angle-Camera), now maintained independently.

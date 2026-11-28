@@ -28,4 +28,4 @@ Valhalla Batch Text combines connected text values and optional native ComfyUI S
 
 **Source code:** [ComfyUI/Valhalla_BatchText](https://github.com/darkvalley/Valhalla/tree/main/ComfyUI/Valhalla_BatchText).
 
-The separate ValhallaTextStudio is not part of this release.
+For other tools, visit [Valhalla Multi-Angle Camera](https://github.com/darkvalley/Valhalla-Multi-Angle-Camera), now maintained independently.
