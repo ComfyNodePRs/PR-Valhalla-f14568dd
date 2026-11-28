@@ -1,21 +1,17 @@
-# Publish the Valhalla Batch Text Wiki
+# Publish the shared Valhalla Wiki
 
-The actual GitHub Wiki uses a **separate Git repository**, `https://github.com/darkvalley/Valhalla.wiki.git`. This directory contains the English Markdown pages for v1.6.3. The SVG diagrams live under `docs/images/` in the main repository and are linked through raw GitHub URLs.
+The GitHub Wiki is a separate repository, https://github.com/darkvalley/Valhalla.wiki.git. The source is split across the shared [Home and sidebar](../../../../docs/wiki/), the Batch Text guide in this directory, and [Multi-Angle Camera](../../../Valhalla_Multi_Angle_Camera/docs/wiki/).
 
-## Recommended: GitHub Actions
+The existing [Wiki publishing workflow](https://github.com/darkvalley/Valhalla/actions/workflows/publish-batchtext-wiki.yml), now named **Publish Valhalla Wiki**, synchronizes both nodes and the central navigation on main, or via **Run workflow**. Existing Batch Text page names and diagram URLs are preserved. The old local Home and sidebar files are historical sources and are no longer published. No pages outside the explicit list are deleted.
 
-[The Publish Valhalla Batch Text Wiki workflow](https://github.com/darkvalley/Valhalla/actions/workflows/publish-batchtext-wiki.yml) runs when Wiki source Markdown pages change, and supports **Run workflow** from the Actions tab. It clones and synchronizes the nine Wiki pages with the existing Wiki without force-pushing.
+An existing Wiki checkout must be accessible; if the workflow cannot clone it, check permissions and initialize a Home page in the Wiki tab only if it has never been initialized. Rerun after resolving the problem.
 
-For the first publication, the workflow also attempts a safe initial `master` push if the Wiki is not yet accessible. If GitHub rejects that push, open https://github.com/darkvalley/Valhalla/wiki, create/save an initial `Home` page (contents in [`Home.md`](Home.md)), then use **Actions → Publish Valhalla Batch Text Wiki → Run workflow**. GitHub does not always expose the Wiki Git remote until this first page exists.
+## Local PowerShell alternative
 
-## Alternative: local PowerShell
-
-Run `Publish-Valhalla-Wiki.ps1` from an authenticated Git for Windows installation:
+From an up-to-date clone of darkvalley/Valhalla with authenticated Git for Windows, run:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'C:\TEMP\Valhalla\ComfyUI\Valhalla_BatchText\docs\wiki\Publish-Valhalla-Wiki.ps1'
+.\ComfyUI\Valhalla_BatchText\docs\wiki\Publish-Valhalla-Wiki.ps1
 ```
 
-This command clones or pulls the Wiki Git repository, copies only Wiki Markdown pages, commits the changes and pushes them. Run it from an updated local clone of `darkvalley/Valhalla`; adjust the path to your clone.
-
-The ChatGPT GitHub integration writes the **main repository** and can trigger the checked-in GitHub Actions workflow. The actual Wiki is published separately; check the workflow result to verify success.
+The script updates both nodes' explicit pages and never force-pushes. It refuses to publish from a dirty Wiki checkout.

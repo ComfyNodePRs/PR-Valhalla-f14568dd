@@ -1,58 +1,50 @@
-name: Publish Valhalla Batch Text Wiki
-
+name: Publish Valhalla Wiki
 on:
   push:
     branches: [main]
     paths:
+      - 'docs/wiki/**'
       - 'ComfyUI/Valhalla_BatchText/docs/wiki/**'
+      - 'ComfyUI/Valhalla_Multi_Angle_Camera/docs/wiki/**'
       - '.github/workflows/publish-batchtext-wiki.yml'
   workflow_dispatch:
-
 permissions:
   contents: write
-
+concurrency:
+  group: valhalla-shared-wiki
+  cancel-in-progress: false
 jobs:
   publish-wiki:
+    if: github.repository == 'darkvalley/Valhalla' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Check out Wiki source files
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Synchronize Wiki Markdown pages
+      - name: Synchronize shared Wiki without removing other pages
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          src="ComfyUI/Valhalla_BatchText/docs/wiki"
-          pages=(Home.md Batch-Text.md Automatic-and-Manual-Input-Labels.md Reordering-Inputs.md Using-TEXT-LIST.md Combining-Inputs-and-Delimiters.md Preview-and-Logging.md Installation-and-Troubleshooting.md _Sidebar.md)
-          for page in "${pages[@]}"; do
-            test -f "${src}/${page}" || { echo "Missing source: ${src}/${page}" >&2; exit 1; }
-          done
-
-          # GitHub Wiki repositories sometimes require creating their first Home page
-          # on GitHub before the Git remote becomes accessible.
+          shared=(Home.md _Sidebar.md About-Valhalla.md)
+          batch=(Batch-Text.md Automatic-and-Manual-Input-Labels.md Reordering-Inputs.md Using-TEXT-LIST.md Combining-Inputs-and-Delimiters.md Preview-and-Logging.md Installation-and-Troubleshooting.md)
+          camera=(Multi-Angle-Camera.md Camera-Installation-and-Quick-Start.md Camera-Controls.md Camera-Batch-Angles.md Camera-LoRA-Profiles.md Camera-Workflow-Examples.md Camera-Troubleshooting.md)
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w 0)"
-          wiki_url="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
-          if ! git -c "http.https://github.com/.extraheader=${auth}" clone --quiet "${wiki_url}" wiki; then
-            echo 'Wiki clone unavailable; attempting a non-force first publication to master.'
-            mkdir -p wiki
-            git -C wiki init --initial-branch=master
-            git -C wiki remote add origin "${wiki_url}"
-          fi
-
-          cp -- "${pages[@]/#/${src}/}" wiki/
-          git -C wiki config user.name 'github-actions[bot]'
-          git -C wiki config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C wiki add -- "${pages[@]}"
-          if git -C wiki diff --cached --quiet; then
-            echo 'Wiki pages already up to date.'
-            exit 0
-          fi
-          git -C wiki commit -m 'Publish Batch Text v1.6.3 wiki documentation'
-          if ! git -c "http.https://github.com/.extraheader=${auth}" -C wiki push origin HEAD; then
-            echo '::error::GitHub rejected the Wiki push. Create and save its first Home page in the GitHub Wiki tab, then rerun this workflow.'
+          if ! git -c "http.https://github.com/.extraheader=${auth}" clone --quiet "https://github.com/${GITHUB_REPOSITORY}.wiki.git" wiki; then
+            echo '::error::Unable to clone the existing Wiki. Check Wiki access and that its Home page exists; rerun after resolving.'
             exit 1
           fi
+          cp -- "${shared[@]/#/docs/wiki/}" wiki/
+          cp -- "${batch[@]/#/ComfyUI/Valhalla_BatchText/docs/wiki/}" wiki/
+          cp -- "${camera[@]/#/ComfyUI/Valhalla_Multi_Angle_Camera/docs/wiki/}" wiki/
+          git -C wiki config user.name 'github-actions[bot]'
+          git -C wiki config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C wiki add -- "${shared[@]}" "${batch[@]}" "${camera[@]}"
+          if git -C wiki diff --cached --quiet; then
+            echo 'Wiki already up to date.'
+            exit 0
+          fi
+          git -C wiki commit -m 'Publish shared Valhalla Wiki: Batch Text and Multi-Angle Camera'
+          git -c "http.https://github.com/.extraheader=${auth}" -C wiki push origin HEAD
