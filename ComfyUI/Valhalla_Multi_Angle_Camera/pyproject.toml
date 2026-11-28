@@ -17,3 +17,4 @@ Documentation = "https://github.com/darkvalley/Valhalla/blob/main/ComfyUI/Valhal
 [tool.comfy]
 PublisherId = "darkvalley"
 DisplayName = "Valhalla Multi-Angle Camera"
+Banner = "https://raw.githubusercontent.com/darkvalley/Valhalla/main/docs/branding/multi-angle-camera-banner.jpg"

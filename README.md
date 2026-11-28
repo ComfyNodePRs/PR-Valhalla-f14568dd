@@ -13,6 +13,10 @@ Both nodes are separately installable, free to use under the MIT License, and ma
 
 ## ComfyUI Multi-Angle Camera (v1.7.7)
 
+![Valhalla Multi-Angle Camera — Mara](docs/branding/multi-angle-camera-banner.jpg)
+
+[Valhalla visual identity](docs/branding/VALHALLA-STYLE-GUIDE.md) · [Darkvalley](https://www.darkvalley.nl/)
+
 An interactive reference-image camera editor with two linked viewports, 9 configurable LoRA prompt profiles, selectable batch angles, rectangular range selection, orbit lock, mirrored back preview, per-profile suggested sampling steps, and in-node help. The original image is passed through unchanged; the node outputs prompts rather than generating new images or loading model weights.
 
 This maintenance release repairs stale and duplicate output sockets in saved workflows (including after a restart), preserves supported output links, and makes both camera viewports follow node width and height. See [issue #2](https://github.com/darkvalley/Valhalla/issues/2).
