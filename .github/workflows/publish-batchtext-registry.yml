@@ -69,7 +69,7 @@ jobs:
           assert len(archives) == 1, f"Expected exactly one package ZIP, found: {archives}"
           with ZipFile(archives[0]) as archive:
               names = set(archive.namelist())
-          required = {"__init__.py", "batch_text.py", "web/js/batch_text.js", "web/js/batch_text_inspector.js", "pyproject.toml", "LICENSE", "README.md"}
+          required = {"__init__.py", "batch_text.py", "web/js/batch_text.js", "web/js/batch_text_inspector.js", "pyproject.toml", "LICENSE", "README.md", "docs/branding/batch-text-banner.jpg"}
           assert required <= names, f"Missing files: {sorted(required - names)}"
           assert not any(name.startswith(("tests/", "ComfyUI/", ".github/")) for name in names), "Unexpected source or test folders"
           print(f"Verified {archives[0]}: {len(names)} files, only the custom node payload")
@@ -82,4 +82,4 @@ jobs:
         run: |
           comfy node publish \
             --token "$REGISTRY_ACCESS_TOKEN" \
-            --changelog-file RELEASE_NOTES_v1.6.4.md
+            --changelog-file RELEASE_NOTES_v1.6.5.md

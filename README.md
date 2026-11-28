@@ -1,14 +1,16 @@
 # Valhalla Batch Text — ComfyUI custom node
 
+![Valhalla Batch Text — Darkvalley](ComfyUI/Valhalla_BatchText/docs/branding/batch-text-banner.jpg)
+
 The official production repository for **Valhalla Batch Text**, created by Werner de Jong (Darkvalley / Valhalla’s Calling). Free to use under the MIT License.
 
-[Official release v1.6.4](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.4) · [Wiki](https://github.com/darkvalley/Valhalla/wiki) · [Comfy Registry](https://registry.comfy.org/nodes/valhalla-batch-text) · [Report an issue](https://github.com/darkvalley/Valhalla/issues)
+[Official release v1.6.5](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.5) · [Wiki](https://github.com/darkvalley/Valhalla/wiki) · [Comfy Registry](https://registry.comfy.org/nodes/valhalla-batch-text) · [Report an issue](https://github.com/darkvalley/Valhalla/issues)
 
-## ComfyUI Batch Text (v1.6.4)
+## ComfyUI Batch Text (v1.6.5)
 
 A custom ComfyUI node that concatenates an optional native `STRING` list and unlimited dynamic individual text inputs, with a delimiter dropdown, custom separators, an English help popup, and up/down arrows that control the actual processing order of inputs. **In v1.5.4 the selected input order and its original cables are restored after saving, reloading or restarting ComfyUI**, including on modern link stores.
 
-**[Official v1.6.4 release](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.4)** · [Download ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.4/Valhalla_BatchText_v1.6.4.zip)
+**[Official v1.6.5 release](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.5)** · [Download ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.5/Valhalla_BatchText_v1.6.5.zip)
 
 **[Source code, installation and English documentation](ComfyUI/Valhalla_BatchText/README.md)**  
 **[Illustrated user guide and GitHub Wiki source](ComfyUI/Valhalla_BatchText/docs/README.md)** — diagrams, examples, reorder/cable-following instructions, and Wiki publishing guidance.  
@@ -18,7 +20,13 @@ A custom ComfyUI node that concatenates an optional native `STRING` list and unl
 
 > **Installation note:** Clone or download the repository outside ComfyUI first. Copy the `ComfyUI/Valhalla_BatchText` folder into your ComfyUI `custom_nodes` directory, or use the included PowerShell installer. Do not clone the entire repository directly into `custom_nodes`.
 
-### New in v1.6.4 — Input port name separator
+### New in v1.6.5 — Ko-fi and Manager banner
+
+The English Info popup contains an optional [Ko-fi link](https://ko-fi.com/darkvalley) to support the creator. The node remains free to use under MIT. The artwork is also prepared as a Registry/Manager banner.
+
+[Release notes v1.6.5](ComfyUI/Valhalla_BatchText/RELEASE_NOTES_v1.6.5.md)
+
+### Previously in v1.6.4 — Input port name separator
 
 Choose **Input port name** (the first dropdown option) to add a heading for each connected input, using its visible automatic or manually renamed port name:
 

@@ -96,6 +96,12 @@ assert.equal(dialogInstance.isOpen,true);
 for (const term of ['Werner de Jong','MIT License','CRLF','Custom','\\n','How to use','Conceived and created','Close']) {
   assert.ok(dialogInstance.innerHTML.includes(term),`popup missing ${term}`);
 }
+// The optional support link has the exact public Ko-fi profile URL and
+// opens a separate tab only on a user click.
+assert.match(dialogInstance.innerHTML, /href="https:\/\/ko-fi\.com\/darkvalley" target="_blank" rel="noopener noreferrer"/);
+assert.ok(dialogInstance.innerHTML.includes('Buy me a coffee on Ko-fi'));
+assert.ok(dialogInstance.innerHTML.includes('Support is entirely optional'));
+assert.ok(dialogInstance.innerHTML.includes('Free to use — MIT License'));
 dialogInstance.closeButton.listeners.get('click')();
 assert.equal(dialogInstance.isOpen,false);assert.equal(dialogInstance.isConnected,false);
 info.callback();assert.equal(headChildren.length,1,'no duplicate popup styles');dialogInstance.close();

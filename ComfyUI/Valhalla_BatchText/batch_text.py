@@ -1,4 +1,4 @@
-"""Valhalla Batch Text v1.6.4: native ComfyUI list + dynamically reorderable text inputs.
+"""Valhalla Batch Text v1.6.5: native ComfyUI list + dynamically reorderable text inputs.
 Copyright (c) 2026 Werner de Jong. MIT License.
 """
 import json

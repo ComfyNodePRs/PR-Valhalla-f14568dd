@@ -1,9 +1,18 @@
-# Valhalla Batch Text v1.6.4 — ComfyUI
+# Valhalla Batch Text v1.6.5 — ComfyUI
+
+![Valhalla Batch Text — Darkvalley](docs/branding/batch-text-banner.jpg)
 
 **Conceived and created by Werner de Jong.** © 2026 Werner de Jong.  
 **Free to use — MIT License.** See [`LICENSE`](LICENSE) for the full terms.
 
-**[Download the official v1.6.0 release](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.0)** · [Download the installable ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.0/Valhalla_BatchText_v1.6.0.zip)
+**[Download the official v1.6.5 release](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.5)** · [Download the installable ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.5/Valhalla_BatchText_v1.6.5.zip)
+
+## What's new in v1.6.5
+
+- The Info dialog includes an optional [Ko-fi support link](https://ko-fi.com/darkvalley), styled consistently with the Camera node. Batch Text remains free to use under the MIT License.
+- The Darkvalley Batch Text artwork is bundled, with a 21:9 banner configured for ComfyUI Registry and Manager.
+
+[Release notes](RELEASE_NOTES_v1.6.5.md)
 
 ## What's new in v1.6.4
 

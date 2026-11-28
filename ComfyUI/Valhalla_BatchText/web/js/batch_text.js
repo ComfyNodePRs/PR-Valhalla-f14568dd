@@ -1,5 +1,5 @@
 /**
- * Valhalla Batch Text v1.6.4 — port-name separators + order persistence.
+ * Valhalla Batch Text v1.6.5 — port-name separators + order persistence.
  * Existing node class, sockets, delimiter settings and original connections stay compatible.
  * © 2026 Werner de Jong — MIT License.
  */
@@ -20,6 +20,7 @@ const ORDER_PROPERTY = "valhalla_batch_text_socket_order";
 const MANUAL_LABELS_PROPERTY = "valhalla_batch_text_manual_input_labels";
 const LABEL_SCHEMA_PROPERTY = "valhalla_batch_text_label_schema";
 const HELP_STYLE_ID = "valhalla-batch-text-info-styles";
+const KOFI_URL = "https://ko-fi.com/darkvalley";
 const CUSTOM_OPTION = "Custom";
 const SLOT_HEIGHT = 20;
 const WIDGET_GAP = 12;
@@ -632,6 +633,15 @@ function showInfoDialog() {
       .valhalla-batch-info code{background:#303743;padding:1px 5px;border-radius:4px}
       .valhalla-batch-info button{cursor:pointer;padding:8px 18px;background:#3b4657;
         color:#fff;border:1px solid #8794a6;border-radius:7px}
+      .valhalla-batch-info .vb-support{margin-top:14px;padding:14px;border:1px solid #46556a;
+        border-radius:9px;background:#252d38}
+      .valhalla-batch-info .vb-support h3{margin:0 0 5px;color:#a7c7e5}
+      .valhalla-batch-info .vb-support-link{display:inline-flex;max-width:100%;align-items:center;
+        gap:7px;padding:9px 14px;margin-top:5px;border:1px solid #7abacf;border-radius:6px;
+        background:#294c60;color:#f1f5f9;font-weight:600;text-decoration:none}
+      .valhalla-batch-info .vb-support-link:hover{background:#38667e}
+      .valhalla-batch-info .vb-support-link:focus-visible{outline:2px solid #82cfe3;outline-offset:3px}
+      .valhalla-batch-info .vb-support-note{color:#9cb0c3;font-size:12px}
       .valhalla-batch-info .vb-actions{display:flex;justify-content:end;padding-top:18px}`;
     document.head.appendChild(style);
   }
@@ -639,7 +649,7 @@ function showInfoDialog() {
   const dialog=document.createElement('dialog');dialog.className='valhalla-batch-info';
   dialog.setAttribute('aria-label','Batch Text - help and license');
   dialog.innerHTML=`<div class="vb-content"><h2>ⓘ Batch Text</h2>
-  <p>Valhalla's Calling · v1.6.4</p>
+  <p>Valhalla's Calling · v1.6.5</p>
   <p>Combine a native ComfyUI <code>TEXT_LIST</code> and any number of individual
   <code>TEXT:n</code> inputs into a single STRING output.</p>
   <h3>How to use</h3><ol>
@@ -666,6 +676,12 @@ function showInfoDialog() {
   (where the workflow storage path is available). Each workflow has a daily file, &lt;workflow&gt;_YYYYMMDD.txt; entries include a separator, node title and timestamp.</p>
   <p><strong>Conceived and created by Werner de Jong.</strong></p>
   <p><strong>License:</strong> Free to use — MIT License. © 2026 Werner de Jong.</p>
+  <section class="vb-support" aria-label="Support the creator">
+    <h3>Support the creator</h3>
+    <p>If you enjoy using Batch Text, coffee tips are always welcome. :)</p>
+    <a class="vb-support-link" href="${KOFI_URL}" target="_blank" rel="noopener noreferrer">Buy me a coffee on Ko-fi ↗</a>
+    <p class="vb-support-note">Support is entirely optional. This node remains free to use under the MIT License.</p>
+  </section>
   <div class="vb-actions"><button class="vb-close" type="button">Close</button></div></div>`;
   document.body.appendChild(dialog);
   const close=dialog.querySelector('button.vb-close');

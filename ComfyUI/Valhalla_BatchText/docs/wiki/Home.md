@@ -1,12 +1,20 @@
-# Valhalla Batch Text v1.6.4
+# Valhalla Batch Text v1.6.5
+
+![Valhalla Batch Text — Darkvalley](https://raw.githubusercontent.com/darkvalley/Valhalla/main/ComfyUI/Valhalla_BatchText/docs/branding/batch-text-banner.jpg)
 
 **ComfyUI custom node · © 2026 Werner de Jong · MIT License**
 
 Valhalla Batch Text combines connected text values and optional native ComfyUI STRING lists into one text output. It preserves the chosen input order, supports configurable delimiters, optional text preview and optional logging.
 
-**Latest stable release:** [v1.6.4](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.4) · [Download installable ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.4/Valhalla_BatchText_v1.6.4.zip).
+**Latest stable release:** [v1.6.5](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.5) · [Download installable ZIP](https://github.com/darkvalley/Valhalla/releases/download/v1.6.5/Valhalla_BatchText_v1.6.5.zip).
 
-## New in v1.6.4
+## New in v1.6.5
+
+- The Info popup now includes an optional [Ko-fi support link](https://ko-fi.com/darkvalley). Batch Text remains free under the MIT License.
+- The new Darkvalley Valhalla Batch Text banner is bundled and configured for ComfyUI Manager and Registry.
+- Existing text processing, saved workflows, inputs, separators and logs are unchanged.
+
+## Previously in v1.6.4
 
 - **Input port name** is the first delimiter dropdown option.
 - Automatically generated headings such as `---------------- test123 ----------------` use the current visible input label, including manual names.

@@ -1,6 +1,6 @@
 [project]
 name = "valhalla-batch-text"
-version = "1.6.4"
+version = "1.6.5"
 description = "Combine ordered STRING inputs and native lists with optional inline text preview and daily per-workflow logging and persistent input labels."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -19,3 +19,4 @@ Documentation = "https://github.com/darkvalley/Valhalla/blob/main/ComfyUI/Valhal
 [tool.comfy]
 PublisherId = "darkvalley"
 DisplayName = "Valhalla Batch Text"
+Banner = "https://raw.githubusercontent.com/darkvalley/Valhalla/main/ComfyUI/Valhalla_BatchText/docs/branding/batch-text-banner.jpg"

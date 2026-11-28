@@ -1,4 +1,4 @@
-# Batch Text — Overview (v1.6.4)
+# Batch Text — Overview (v1.6.5)
 
 Valhalla Batch Text is an expandable ComfyUI text joiner with a native list input, reorderable individual text inputs and an optional integrated inspector.
 
@@ -24,6 +24,10 @@ Choose **Input port name** to use the visible port labels as section headings, o
 - `log_folder` can be set with the folder chooser and is saved with the workflow.
 
 For details, see [Preview and Logging](Preview-and-Logging) and [Reordering Inputs](Reordering-Inputs).
+
+## Info and support
+
+Open the Info popup using the ⓘ icon. It provides usage guidance, author and MIT license information, and an optional [Ko-fi support link](https://ko-fi.com/darkvalley). The node is free to use.
 
 ## Compatibility
 

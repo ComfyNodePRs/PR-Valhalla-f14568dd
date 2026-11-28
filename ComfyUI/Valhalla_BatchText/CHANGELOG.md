@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.5 — Ko-fi support link and Manager banner (29 November 2026)
+
+- Add an optional support link to the English Info popup.
+- Add the Darkvalley Batch Text banner artwork and Registry/Manager banner metadata.
+- Leave text processing, preview, logging and port behavior unchanged.
+
 ## v1.6.4 — Input port name separator (29 November 2026)
 
 - Add the named section mode first in the dropdown.

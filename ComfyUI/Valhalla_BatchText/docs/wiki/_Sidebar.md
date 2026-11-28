@@ -1,4 +1,4 @@
-**Valhalla Batch Text v1.6.4**
+**Valhalla Batch Text v1.6.5**
 
 - [Home](Home)
 - [Batch Text](Batch-Text)
