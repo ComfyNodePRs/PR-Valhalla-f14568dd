@@ -16,9 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TAG: multi-angle-camera-v1.7.4
+      TAG: multi-angle-camera-v1.7.7
       NODE_DIR: ComfyUI/Valhalla_Multi_Angle_Camera
-      ASSET: Valhalla_Multi_Angle_Camera_v1.7.4.zip
+      ASSET: Valhalla_Multi_Angle_Camera_v1.7.7.zip
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +47,7 @@ jobs:
               assert all(n.startswith('Valhalla_Multi_Angle_Camera/') for n in names)
               assert 'Valhalla_Multi_Angle_Camera/__init__.py' in names
               assert 'Valhalla_Multi_Angle_Camera/pyproject.toml' in names
+              assert 'Valhalla_Multi_Angle_Camera/web/camera_workflow.js' in names
           PY
       - name: Publish camera release without changing Batch Text latest release
         env:
@@ -63,5 +64,5 @@ jobs:
           fi
           gh release create "$TAG" "$ASSET" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title 'Valhalla Multi-Angle Camera v1.7.4' \
-            --notes-file "$NODE_DIR/RELEASE_NOTES_v1.7.4.md" --latest=false
+            --title 'Valhalla Multi-Angle Camera v1.7.7' \
+            --notes-file "$NODE_DIR/RELEASE_NOTES_v1.7.7.md" --latest=false

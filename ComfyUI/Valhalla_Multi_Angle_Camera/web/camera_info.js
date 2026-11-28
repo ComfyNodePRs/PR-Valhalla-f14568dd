@@ -1,6 +1,6 @@
 // Valhalla's Calling — conceived and created by Werner de Jong.
 // Copyright (c) 2026 Werner de Jong. MIT License.
-const VERSION="1.7.4";
+const VERSION="1.7.7";
 const REQUEST_URL="https://ko-fi.com/darkvalley/commissions?commissionAlias=c667d6fbec#buyShopCommissionModal";
 const STYLE_ID="valhalla-multi-angle-camera-info-styles";
 let activeDialog=null;
@@ -83,6 +83,7 @@ export function showCameraInfo(trigger){
       <li><code>batch_prompt</code> — native STRING list in selection order, or the current prompt as a one-item list when no batch is selected. Compatible downstream nodes process each item separately.</li>
       <li><code>suggested_steps</code> — recommended steps (INT); connect to KSampler’s steps input. Edit the value to override it; return to Auto with Reset.</li>
     </ol>
+    <p>When opening a known older or mixed-layout saved workflow, surviving camera output links are repaired by name and duplicate sockets removed. Removed ports are not restored. If validation still fails, check the connected nodes and reconnect the camera outputs.</p>
     <h3>LoRA profiles</h3>
     <p>The profile catalog defines supported camera angles, framing, prompt syntax and suggested steps. The active catalog filename and version are shown in the node. Editing the profile JSON requires a ComfyUI restart.</p>
     <div class="vc-license">

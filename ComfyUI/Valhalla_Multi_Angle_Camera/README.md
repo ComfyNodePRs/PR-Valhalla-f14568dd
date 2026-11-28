@@ -1,5 +1,5 @@
 # Valhalla Multi-Angle Camera
-Version 1.7.4 — standalone ComfyUI custom node.
+Version 1.7.7 — standalone ComfyUI custom node.
 
 The node provides an image-based, model-independent orbit camera editor.
 It **does not load or apply LoRAs**, nor reconstruct unseen sides of a subject.
@@ -40,7 +40,10 @@ Click **ⓘ Info** in the toolbar for the in-node help dialog, controls, output 
   preview. Neither changes the prompt, camera rotation, framing or batch.
 - The framing dropdown changes the prompt only. The two canvases consume the
   remaining node height; their side-by-side width ratio remains 1.3:1.
-  Both projections are uniformly rescaled, with no image stretching or
+  In v1.7.7 the DOM widget width tracks the rendered node width during resize,
+  restore and draw, so both panes expand/shrink horizontally with the node,
+  retaining their 1.3:1 width split. Both projections are uniformly rescaled,
+  with no image stretching or
   change to the saved zoom, angles or framing.
 - In single-camera mode, Alt+drag (or middle mouse drag) rotates the orbit
   inspection view without changing the output camera.
@@ -159,7 +162,7 @@ route, so the native LoRA selector, prompt editor, steps, batch selections,
 and execution share one catalog. The editor displays the active filename,
 version and number of profiles; hover for warnings. The backend logs the
 selection; internal execution metadata includes the selected file and version.
-The bundled catalog is version 1.3.0; node code is version 1.7.4.
+The bundled catalog is version 1.3.0; node code is version 1.7.7.
 Restart ComfyUI and refresh the frontend after adding or editing catalogs.
 Do not install just the JavaScript or just the JSON: upgrade the Python
 and web files together. Versioned custom catalogs may stay in the directory.
@@ -264,11 +267,18 @@ editing the JSON.
   repeated automatically for every item of `batch_prompt`.
 - **Breaking change in v1.7.0:** the output indices have changed. The
   `azimuth`, `elevation` and `camera_json` outputs have been removed.
-  There is no automatic migration for previously saved workflows or API
-  prompts. After upgrading, restart ComfyUI, refresh the frontend, and
-  replace the old node or reconnect its outputs using the new order.
-  Camera angles and camera JSON metadata remain internal; all editing,
-  preview and batch controls continue to work.
+  v1.7.6 fixes workflow validation and the duplicate ports that could
+  reappear after restarting ComfyUI (public issue #2). It recognizes both
+  the older six/seven-port layout and the mixed layout with four current
+  outputs followed by obsolete/duplicate sockets. Retained links are
+  remapped by output name and type; duplicate sockets are collapsed.
+  The graph-load and native node-configuration paths both repair the
+  saved data before LiteGraph can retain trailing slots. The current
+  four-port order and types do not change. Links to retired azimuth, elevation
+  or camera_json ports are not guessed or deleted: reconnect or remove
+  those manually. Raw API prompts and unknown layouts still require manual
+  reconnection. Restart ComfyUI, refresh the frontend and reopen the saved
+  workflow. Camera metadata remains internal.
 
 ## Tests
 
@@ -280,6 +290,8 @@ node Valhalla_Multi_Angle_Camera/tests/test_core.mjs
 node Valhalla_Multi_Angle_Camera/tests/test_batch_renderer.mjs
 node Valhalla_Multi_Angle_Camera/tests/test_batch_range.mjs
 node Valhalla_Multi_Angle_Camera/tests/test_camera_info.mjs
+node Valhalla_Multi_Angle_Camera/tests/test_workflow_ports.mjs
+node Valhalla_Multi_Angle_Camera/tests/test_widget_width.mjs
 ```
 
 The Python tests use a test tensor substitute (NumPy/Pillow) and validate

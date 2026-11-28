@@ -7,17 +7,19 @@ This repository hosts open-source components developed for the **Valhalla** crea
 | Node | Stable release | Documentation |
 |---|---|---|
 | Valhalla Batch Text | [v1.6.3](https://github.com/darkvalley/Valhalla/releases/tag/v1.6.3) | [Source & guide](ComfyUI/Valhalla_BatchText/README.md) · [Wiki](https://github.com/darkvalley/Valhalla/wiki/Batch-Text) |
-| Valhalla Multi-Angle Camera | [v1.7.4](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.4) | [Source & guide](ComfyUI/Valhalla_Multi_Angle_Camera/README.md) · [Wiki](https://github.com/darkvalley/Valhalla/wiki/Multi-Angle-Camera) |
+| Valhalla Multi-Angle Camera | [v1.7.7](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.7) | [Source & guide](ComfyUI/Valhalla_Multi_Angle_Camera/README.md) · [Wiki](https://github.com/darkvalley/Valhalla/wiki/Multi-Angle-Camera) |
 
 Both nodes are separately installable, free to use under the MIT License, and maintained by Werner de Jong. See the [shared Valhalla Wiki](https://github.com/darkvalley/Valhalla/wiki).
 
-## ComfyUI Multi-Angle Camera (v1.7.4)
+## ComfyUI Multi-Angle Camera (v1.7.7)
 
 An interactive reference-image camera editor with two linked viewports, 9 configurable LoRA prompt profiles, selectable batch angles, rectangular range selection, orbit lock, mirrored back preview, per-profile suggested sampling steps, and in-node help. The original image is passed through unchanged; the node outputs prompts rather than generating new images or loading model weights.
 
-**[Official camera release](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.4)** · [Download camera ZIP](https://github.com/darkvalley/Valhalla/releases/download/multi-angle-camera-v1.7.4/Valhalla_Multi_Angle_Camera_v1.7.4.zip)
+This maintenance release repairs stale and duplicate output sockets in saved workflows (including after a restart), preserves supported output links, and makes both camera viewports follow node width and height. See [issue #2](https://github.com/darkvalley/Valhalla/issues/2).
 
-[Installation and English guide](ComfyUI/Valhalla_Multi_Angle_Camera/README.md) · [Illustrated Wiki source](ComfyUI/Valhalla_Multi_Angle_Camera/docs/README.md) · [Release notes](ComfyUI/Valhalla_Multi_Angle_Camera/RELEASE_NOTES_v1.7.4.md)
+**[Official camera release](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.7)** · [Download camera ZIP](https://github.com/darkvalley/Valhalla/releases/download/multi-angle-camera-v1.7.7/Valhalla_Multi_Angle_Camera_v1.7.7.zip)
+
+[Installation and English guide](ComfyUI/Valhalla_Multi_Angle_Camera/README.md) · [Illustrated Wiki source](ComfyUI/Valhalla_Multi_Angle_Camera/docs/README.md) · [Release notes](ComfyUI/Valhalla_Multi_Angle_Camera/RELEASE_NOTES_v1.7.7.md)
 
 Extract the camera ZIP into `ComfyUI/custom_nodes`, then restart ComfyUI and refresh its frontend. Install the matching LoRA separately. The camera and Batch Text can coexist. Never install the whole multi-node repository as a single custom node.
 

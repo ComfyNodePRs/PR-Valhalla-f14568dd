@@ -1,4 +1,4 @@
-# Multi-Angle Camera v1.7.4 — illustrated guide
+# Multi-Angle Camera v1.7.7 — illustrated guide
 
 The English documentation is published in the shared [Valhalla Wiki](https://github.com/darkvalley/Valhalla/wiki/Multi-Angle-Camera). The Markdown sources and original schematic SVG illustrations are here for offline reading.
 
@@ -10,4 +10,4 @@ The English documentation is published in the shared [Valhalla Wiki](https://git
 - [Workflow examples](wiki/Camera-Workflow-Examples.md)
 - [Troubleshooting](wiki/Camera-Troubleshooting.md)
 
-[Complete node README](../README.md) · [Release notes](../RELEASE_NOTES_v1.7.4.md)
+[Complete node README](../README.md) · [Release notes](../RELEASE_NOTES_v1.7.7.md)

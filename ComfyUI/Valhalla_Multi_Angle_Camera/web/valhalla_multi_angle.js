@@ -1,8 +1,9 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
-import { clamp, wrap, resolveProfile, suggestedSteps, normalizeStepsOverride, supportsPose, batchRangeSelection, ORBIT_HOME } from "./camera_core.js";
+import { clamp, wrap, resolveProfile, suggestedSteps, normalizeStepsOverride, supportsPose, batchRangeSelection, ORBIT_HOME, syncCameraWidgetWidth } from "./camera_core.js";
 import { renderCameraViews } from "./camera_renderer.js";
 import { showCameraInfo } from "./camera_info.js";
+import { repairCameraWorkflowPorts, prepareCameraNodeConfiguration } from "./camera_workflow.js";
 
 const NODE="ValhallaMultiAngleCamera";
 const DEFAULT_VIEW={axes:false,grid:false,outline:false,labels:false,frustum:false,mirror:true,backOpacity:.65,orbitZoom:1,lookZoom:1,orbitLocked:false};
@@ -72,7 +73,7 @@ function style(){
   if(document.getElementById("valhalla-mac-style"))return;
   const s=element("style");s.id="valhalla-mac-style";
   s.textContent=`
-  .vmac { box-sizing:border-box; width:100%; height:100%; min-height:0; --comfy-widget-height:100%; --comfy-widget-min-height:405px; display:flex; flex-direction:column; gap:7px; font:12px system-ui,sans-serif; color:#dce8f4; background:#192331; padding:8px; border:1px solid #3c4d62; border-radius:7px; overflow:hidden; }
+  .vmac { box-sizing:border-box; width:100%; max-width:100%; min-width:0; align-self:stretch; height:100%; min-height:0; --comfy-widget-height:100%; --comfy-widget-min-height:405px; display:flex; flex-direction:column; gap:7px; font:12px system-ui,sans-serif; color:#dce8f4; background:#192331; padding:8px; border:1px solid #3c4d62; border-radius:7px; overflow:hidden; }
   .vmac * { box-sizing:border-box; }
   .vmac .vmac-top,.vmac .vmac-tools,.vmac .vmac-opts,.vmac .vmac-readout { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
   .vmac .vmac-top { justify-content:space-between; }
@@ -84,7 +85,7 @@ function style(){
   .vmac .vmac-title { font-weight:700; letter-spacing:.045em; color:#a7c7e5; }
   .vmac button,.vmac select { color:#e2ecf8; background:#283a4f; border:1px solid #53677e; padding:5px 8px; border-radius:4px; font:inherit; cursor:pointer; }
   .vmac button:hover,.vmac button[aria-pressed=true] { background:#385c72; border-color:#72cde3; }
-  .vmac .vmac-views { display:grid; flex:1 1 0; grid-template-columns: 1.3fr 1fr; grid-template-rows:minmax(0,1fr); gap:6px; min-height:160px; }
+  .vmac .vmac-views { display:grid; flex:1 1 0; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); width:100%; min-width:0; gap:6px; min-height:160px; }
   .vmac .vmac-pane { min-width:0; min-height:0; position:relative; display:flex; flex-direction:column; background:#101723; border:1px solid #46556a; border-radius:5px; overflow:hidden; }
   .vmac .vmac-pane canvas { width:100%; height:0; min-height:0; flex:1 1 0; display:block; cursor:grab; touch-action:none; }
   .vmac .vmac-pane canvas:active { cursor:grabbing; }
@@ -567,10 +568,19 @@ function bindEditor(node,catalog){
     const controls=fixed.reduce((sum,child)=>sum+(child.offsetHeight||0),0);
     return Math.max(baseline,Math.ceil(controls+160+7*fixed.length+18+20));
   };
-  const editor=node.addDOMWidget("camera_editor","vmac_camera",root,{
+  let editor;
+  const syncWidth=()=>syncCameraWidgetWidth(node,editor);
+  // Keep only the horizontal DOM widget bound to node geometry. The native
+  // renderer still allocates height and subtracts its own margins. onDraw
+  // also repairs any cached width restored after onResize/onConfigure.
+  const resizeEditor=()=>{syncWidth();requestDraw();};
+  state.resizeEditor=resizeEditor;
+  editor=node.addDOMWidget("camera_editor","vmac_camera",root,{
     serialize:false,hideOnZoom:false,getValue:()=>"",setValue:()=>{},
-    getMinHeight:minHeight,getHeight:()=>"100%",afterResize:requestDraw
+    getMinHeight:minHeight,getHeight:()=>"100%",afterResize:resizeEditor,
+    onDraw:()=>{if(syncWidth())requestDraw();}
   });
+  syncWidth();
   // API serialization (options.serialize) and workflow persistence
   // (widget.serialize) are separate in modern ComfyUI. Exclude the editor
   // from both, so a saved empty placeholder cannot shift later INT values.
@@ -597,6 +607,7 @@ function bindEditor(node,catalog){
   },800);
   state.sync();refreshSource();requestDraw();
   const size=node.size||[720,605];node.setSize?.([Math.max(560,size[0]),Math.max(520,size[1])]);
+  resizeEditor();
 }
 async function attach(node){
   if(node._vmac||node._vmacAttaching||node._vmacRemoved)return;
@@ -612,14 +623,26 @@ function receive(node,message){
   else if(message?.camera_preview_error?.[0])console.warn("[Valhalla camera] preview:",message.camera_preview_error[0]);
   state.requestDraw();
 }
+function reportPortRepair(report){
+  if(report.nodes)console.info("[Valhalla Multi-Angle Camera] Repaired saved output slots",report.nodes,report.links);
+  for(const item of report.skipped)console.warn("[Valhalla Multi-Angle Camera] Node",item.id,item.reason+"; reconnect the affected ports manually.");
+}
 app.registerExtension({
   name:"Valhalla.MultiAngleCamera",
+  beforeConfigureGraph(graphData){reportPortRepair(repairCameraWorkflowPorts(graphData));},
   async beforeRegisterNodeDef(nodeType,nodeData){
     if(nodeData.name!==NODE)return;
     const proto=nodeType.prototype;
+    // Run before the native configure/array merge, not after onConfigure.
+    const configure=proto.configure;
+    if(typeof configure==="function")proto.configure=function(info,...args){
+      const repair=prepareCameraNodeConfiguration(this,info);
+      reportPortRepair(repair.report);
+      return configure.call(this,repair.configuration,...args);
+    };
     const created=proto.onNodeCreated;proto.onNodeCreated=function(...args){const r=created?.apply(this,args);repairStepsWidget(this);void attach(this);return r;};
-    const resized=proto.onResize;proto.onResize=function(...args){const r=resized?.apply(this,args);this._vmac?.requestDraw();return r;};
-    const configured=proto.onConfigure;proto.onConfigure=function(...args){const r=configured?.apply(this,args);repairStepsWidget(this,args[0]);if(this._vmac){this._vmac.sync();this._vmac.refreshSource();}else void attach(this);return r;};
+    const resized=proto.onResize;proto.onResize=function(...args){const r=resized?.apply(this,args);this._vmac?.resizeEditor?.();return r;};
+    const configured=proto.onConfigure;proto.onConfigure=function(...args){const r=configured?.apply(this,args);repairStepsWidget(this,args[0]);if(this._vmac){this._vmac.sync();this._vmac.resizeEditor?.();this._vmac.refreshSource();}else void attach(this);return r;};
     const executed=proto.onExecuted;proto.onExecuted=function(message,...args){const r=executed?.call(this,message,...args);receive(this,message);return r;};
     const changed=proto.onConnectionsChange;proto.onConnectionsChange=function(...args){const r=changed?.apply(this,args);if(this._vmac)setTimeout(()=>this._vmac?.refreshSource(),20);return r;};
     const removed=proto.onRemoved;proto.onRemoved=function(...args){this._vmacRemoved=true;const s=this._vmac;if(s){s.disposed=true;s.closeInfo?.();s.cancelBatchDrag?.(false);s.resizeObserver?.disconnect();clearInterval(s.poll);if(s.raf)cancelAnimationFrame(s.raf);this._vmac=null;}return removed?.apply(this,args);};

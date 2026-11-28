@@ -4,6 +4,20 @@ export const ORBIT_HOME=Object.freeze({azimuth:35,elevation:22});
 export const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 export const wrap = n => ((n % 360) + 360) % 360;
 export const rad = n => n * Math.PI / 180;
+
+// LiteGraph's DOM renderer uses an explicit widget.width before node.width.
+// Some hosts restore/cache this width, so a percentage-width child can still
+// be trapped inside an obsolete narrow host. Track the rendered node width,
+// in graph coordinates (never CSS pixels or the canvas zoom factor).
+export function syncCameraWidgetWidth(node, widget) {
+  if (!widget) return false;
+  const rendered = node?.width, saved = node?.size?.[0];
+  const width = Number.isFinite(rendered) && rendered > 0 ? rendered : saved;
+  if (!Number.isFinite(width) || width <= 0 || widget.width === width) return false;
+  widget.width = width;
+  return true;
+}
+
 export const add = (a,b) => a.map((v,i)=>v+b[i]);
 export const sub = (a,b) => a.map((v,i)=>v-b[i]);
 export const mul = (a,v) => a.map(x=>x*v);

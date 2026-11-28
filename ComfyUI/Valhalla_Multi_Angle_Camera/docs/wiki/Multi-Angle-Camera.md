@@ -1,6 +1,6 @@
 # Valhalla Multi-Angle Camera
 
-**Stable v1.7.4** — image-based camera editor for ComfyUI. Created by Werner de Jong, free to use under MIT.
+**Stable v1.7.7** — image-based camera editor for ComfyUI. Created by Werner de Jong, free to use under MIT.
 
 ![Schematic of the camera editor](https://raw.githubusercontent.com/darkvalley/Valhalla/main/ComfyUI/Valhalla_Multi_Angle_Camera/docs/images/camera-editor.svg)
 
@@ -16,4 +16,4 @@ Position a camera around a flat reference image, select a LoRA profile, and obta
 - [Workflow examples](Camera-Workflow-Examples)
 - [Troubleshooting](Camera-Troubleshooting)
 
-[Full source guide](https://github.com/darkvalley/Valhalla/tree/main/ComfyUI/Valhalla_Multi_Angle_Camera) · [Download v1.7.4](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.4)
+[Full source guide](https://github.com/darkvalley/Valhalla/tree/main/ComfyUI/Valhalla_Multi_Angle_Camera) · [Download v1.7.7](https://github.com/darkvalley/Valhalla/releases/tag/multi-angle-camera-v1.7.7)
